@@ -1,0 +1,61 @@
+<span class="hljs-keyword">USING:</span> <span class="hljs-title">accessors</span> <span class="hljs-title">combinators</span> <span class="hljs-title">kernel</span> <span class="hljs-title">locals</span> <span class="hljs-title">math</span> <span class="hljs-title">sequences</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">IN:</span> <span class="hljs-title">bowling</span>
+
+<span class="hljs-keyword">TUPLE:</span> <span class="hljs-title class_">game</span> <span class="hljs-property">rolls</span> <span class="hljs-property">current</span> <span class="hljs-property">frame</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">&lt;game&gt;</span> <span class="hljs-params">( <span class="hljs-operator">--</span> game )</span>
+    <span class="hljs-punctuation">V{</span> <span class="hljs-punctuation">}</span> <span class="hljs-built_in">clone</span> <span class="hljs-punctuation">V{</span> <span class="hljs-punctuation">}</span> <span class="hljs-built_in">clone</span> <span class="hljs-number">1</span> game <span class="hljs-built_in">boa</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-comment">! Pins standing for the next roll, or f when the game is over.</span>
+<span class="hljs-keyword">::</span> <span class="hljs-title function_">tenth-standing</span> <span class="hljs-params">( cur <span class="hljs-operator">--</span> pins )</span>
+    <span class="hljs-punctuation">{</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> cur length <span class="hljs-number">0</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">10</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> cur length <span class="hljs-number">1</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> cur first <span class="hljs-number">10</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">10</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">10</span> cur first <span class="hljs-built_in">-</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> cur length <span class="hljs-number">2</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span>
+            cur first <span class="hljs-number">10</span> <span class="hljs-built_in">=</span>
+            <span class="hljs-punctuation">[</span> cur second <span class="hljs-number">10</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">10</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">10</span> cur second <span class="hljs-built_in">-</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span> <span class="hljs-punctuation">]</span>
+            <span class="hljs-punctuation">[</span> cur sum <span class="hljs-number">10</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">10</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-literal">f</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span>
+        <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">[</span> <span class="hljs-literal">f</span> <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span> <span class="hljs-built_in">cond</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">::</span> <span class="hljs-title function_">standing</span> <span class="hljs-params">( game <span class="hljs-operator">--</span> pins )</span>
+    game current&gt;&gt; <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">cur</span>
+    game frame&gt;&gt; <span class="hljs-number">10</span> <span class="hljs-built_in">&lt;</span>
+    <span class="hljs-punctuation">[</span> cur empty? <span class="hljs-punctuation">[</span> <span class="hljs-number">10</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">10</span> cur first <span class="hljs-built_in">-</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span> <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">[</span> cur tenth-standing <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">frame-done?</span> <span class="hljs-params">( game <span class="hljs-operator">--</span> ? )</span>
+    current&gt;&gt; <span class="hljs-punctuation">[</span> first <span class="hljs-number">10</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> length <span class="hljs-number">2</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">bi</span> <span class="hljs-built_in">or</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">::</span> <span class="hljs-title function_">roll</span> <span class="hljs-params">( pins game <span class="hljs-operator">--</span> )</span>
+    pins <span class="hljs-number">0</span> <span class="hljs-built_in">&lt;</span> <span class="hljs-punctuation">[</span> <span class="hljs-string">&quot;Negative roll is invalid&quot;</span> <span class="hljs-built_in">throw</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">when</span>
+    game standing <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">available</span>
+    available <span class="hljs-punctuation">[</span> <span class="hljs-string">&quot;Cannot roll after game is over&quot;</span> <span class="hljs-built_in">throw</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">unless</span>
+    pins available <span class="hljs-built_in">&gt;</span> <span class="hljs-punctuation">[</span> <span class="hljs-string">&quot;Pin count exceeds pins on the lane&quot;</span> <span class="hljs-built_in">throw</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">when</span>
+    pins game rolls&gt;&gt; push
+    pins game current&gt;&gt; push
+    game frame&gt;&gt; <span class="hljs-number">10</span> <span class="hljs-built_in">&lt;</span> game frame-done? <span class="hljs-built_in">and</span>
+    <span class="hljs-punctuation">[</span> game <span class="hljs-punctuation">[</span> <span class="hljs-number">1</span> <span class="hljs-built_in">+</span> <span class="hljs-punctuation">]</span> change-frame <span class="hljs-punctuation">V{</span> <span class="hljs-punctuation">}</span> <span class="hljs-built_in">clone</span> &gt;&gt;current <span class="hljs-built_in">drop</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">when</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">::</span> <span class="hljs-title function_">score</span> <span class="hljs-params">( game <span class="hljs-operator">--</span> n )</span>
+    game standing <span class="hljs-punctuation">[</span> <span class="hljs-string">&quot;Score cannot be taken until the end of the game&quot;</span> <span class="hljs-built_in">throw</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">when</span>
+    game rolls&gt;&gt; <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">rolls</span>
+    <span class="hljs-number">0</span> <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">total!</span>
+    <span class="hljs-number">0</span> <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">i!</span>
+    <span class="hljs-number">10</span> <span class="hljs-punctuation">[</span>
+        i rolls nth <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">first-roll</span>
+        first-roll <span class="hljs-number">10</span> <span class="hljs-built_in">=</span>
+        <span class="hljs-punctuation">[</span>
+            total <span class="hljs-number">10</span> <span class="hljs-built_in">+</span> i <span class="hljs-number">1</span> <span class="hljs-built_in">+</span> rolls nth <span class="hljs-built_in">+</span> i <span class="hljs-number">2</span> <span class="hljs-built_in">+</span> rolls nth <span class="hljs-built_in">+</span> total!
+            i <span class="hljs-number">1</span> <span class="hljs-built_in">+</span> i!
+        <span class="hljs-punctuation">]</span>
+        <span class="hljs-punctuation">[</span>
+            i <span class="hljs-number">1</span> <span class="hljs-built_in">+</span> rolls nth <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">second-roll</span>
+            first-roll second-roll <span class="hljs-built_in">+</span> <span class="hljs-number">10</span> <span class="hljs-built_in">=</span>
+            <span class="hljs-punctuation">[</span> total <span class="hljs-number">10</span> <span class="hljs-built_in">+</span> i <span class="hljs-number">2</span> <span class="hljs-built_in">+</span> rolls nth <span class="hljs-built_in">+</span> total! <span class="hljs-punctuation">]</span>
+            <span class="hljs-punctuation">[</span> total first-roll <span class="hljs-built_in">+</span> second-roll <span class="hljs-built_in">+</span> total! <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span>
+            i <span class="hljs-number">2</span> <span class="hljs-built_in">+</span> i!
+        <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span>
+    <span class="hljs-punctuation">]</span> times
+    total <span class="hljs-keyword">;</span>

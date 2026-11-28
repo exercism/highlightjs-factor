@@ -1,0 +1,49 @@
+<span class="hljs-keyword">USING:</span> <span class="hljs-title">accessors</span> <span class="hljs-title">concurrency.locks</span> <span class="hljs-title">kernel</span> <span class="hljs-title">math</span> <span class="hljs-title">typed</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">IN:</span> <span class="hljs-title">bank-account</span>
+
+<span class="hljs-keyword">TUPLE:</span> <span class="hljs-title class_">bank-account</span> <span class="hljs-property">open?</span> <span class="hljs-property">balance</span> <span class="hljs-property">lock</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">&lt;bank-account&gt;</span> <span class="hljs-params">( <span class="hljs-operator">--</span> account: <span class="hljs-type">bank-account</span> )</span>
+    bank-account <span class="hljs-built_in">new</span>
+    <span class="hljs-literal">f</span> &gt;&gt;open?
+    <span class="hljs-number">0</span> &gt;&gt;balance
+    &lt;lock&gt; &gt;&gt;lock <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">check-open</span> <span class="hljs-params">( account <span class="hljs-operator">--</span> )</span>
+    open?&gt;&gt; <span class="hljs-punctuation">[</span> <span class="hljs-string">&quot;account not open&quot;</span> <span class="hljs-built_in">throw</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">unless</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">check-positive</span> <span class="hljs-params">( amount <span class="hljs-operator">--</span> )</span>
+    <span class="hljs-number">0</span> <span class="hljs-built_in">&lt;=</span> <span class="hljs-punctuation">[</span> <span class="hljs-string">&quot;amount must be greater than 0&quot;</span> <span class="hljs-built_in">throw</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">when</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">TYPED::</span> <span class="hljs-title function_">open-account</span> <span class="hljs-params">( account: <span class="hljs-type">bank-account</span> <span class="hljs-operator">--</span> )</span>
+    account lock&gt;&gt; <span class="hljs-punctuation">[</span>
+        account open?&gt;&gt; <span class="hljs-punctuation">[</span> <span class="hljs-string">&quot;account already open&quot;</span> <span class="hljs-built_in">throw</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">when</span>
+        account <span class="hljs-literal">t</span> &gt;&gt;open? <span class="hljs-number">0</span> &gt;&gt;balance <span class="hljs-built_in">drop</span>
+    <span class="hljs-punctuation">]</span> with-lock <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">TYPED::</span> <span class="hljs-title function_">close-account</span> <span class="hljs-params">( account: <span class="hljs-type">bank-account</span> <span class="hljs-operator">--</span> )</span>
+    account lock&gt;&gt; <span class="hljs-punctuation">[</span>
+        account check-open
+        account <span class="hljs-literal">f</span> &gt;&gt;open? <span class="hljs-built_in">drop</span>
+    <span class="hljs-punctuation">]</span> with-lock <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">TYPED::</span> <span class="hljs-title function_">balance</span> <span class="hljs-params">( account: <span class="hljs-type">bank-account</span> <span class="hljs-operator">--</span> n: <span class="hljs-type">integer</span> )</span>
+    account lock&gt;&gt; <span class="hljs-punctuation">[</span>
+        account check-open
+        account balance&gt;&gt;
+    <span class="hljs-punctuation">]</span> with-lock <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">TYPED::</span> <span class="hljs-title function_">deposit</span> <span class="hljs-params">( amount: <span class="hljs-type">integer</span> account: <span class="hljs-type">bank-account</span> <span class="hljs-operator">--</span> )</span>
+    account lock&gt;&gt; <span class="hljs-punctuation">[</span>
+        account check-open
+        amount check-positive
+        account <span class="hljs-punctuation">[</span> amount <span class="hljs-built_in">+</span> <span class="hljs-punctuation">]</span> change-balance <span class="hljs-built_in">drop</span>
+    <span class="hljs-punctuation">]</span> with-lock <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">TYPED::</span> <span class="hljs-title function_">withdraw</span> <span class="hljs-params">( amount: <span class="hljs-type">integer</span> account: <span class="hljs-type">bank-account</span> <span class="hljs-operator">--</span> )</span>
+    account lock&gt;&gt; <span class="hljs-punctuation">[</span>
+        account check-open
+        amount check-positive
+        amount account balance&gt;&gt; <span class="hljs-built_in">&gt;</span> <span class="hljs-punctuation">[</span> <span class="hljs-string">&quot;amount must be less than balance&quot;</span> <span class="hljs-built_in">throw</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">when</span>
+        account <span class="hljs-punctuation">[</span> amount <span class="hljs-built_in">-</span> <span class="hljs-punctuation">]</span> change-balance <span class="hljs-built_in">drop</span>
+    <span class="hljs-punctuation">]</span> with-lock <span class="hljs-keyword">;</span>

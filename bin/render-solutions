@@ -1,0 +1,47 @@
+#!/usr/bin/env bun
+// Renders every example solution in a Factor track checkout through the
+// grammar, and lists the words given each scope, so mis-highlighting stands out.
+//
+//   bun bin/render-solutions ~/Code/exercism/factor [out-dir]
+import { Glob } from "bun";
+import Path from "path";
+import hljs from "highlight.js";
+import defineFactor from "../src/factor";
+
+hljs.registerLanguage("factor", defineFactor);
+
+const [trackDir, outDir] = process.argv.slice(2);
+if (!trackDir) throw new Error("Pass the path to the Factor track repo");
+
+const unescape = (s: string) =>
+  s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+   .replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
+
+const byScope = new Map<string, Map<string, number>>();
+let files = 0;
+const glob = new Glob("exercises/*/*/.meta/*.factor");
+for await (const rel of glob.scan({ cwd: trackDir, dot: true })) {
+  files++;
+  const code = await Bun.file(Path.join(trackDir, rel)).text();
+  const html = hljs.highlight(code, { language: "factor" }).value;
+  if (unescape(html.replace(/<[^>]+>/g, "")) !== code) {
+    console.error(`Text changed while highlighting ${rel}`);
+  }
+  // Innermost spans only, so each piece of text is counted once.
+  for (const [, scope, text] of html.matchAll(/<span class="([^"]+)">([^<]*)<\/span>/g)) {
+    const t = unescape(text).replace(/\s+/g, " ").slice(0, 60);
+    const counts = byScope.get(scope) ?? new Map();
+    counts.set(t, (counts.get(t) ?? 0) + 1);
+    byScope.set(scope, counts);
+  }
+  if (outDir) {
+    await Bun.write(Path.join(outDir, `${Path.basename(Path.dirname(Path.dirname(rel)))}-${Path.basename(rel, ".factor")}.html`), html);
+  }
+}
+
+console.log(`${files} files`);
+for (const [scope, counts] of [...byScope].sort()) {
+  const top = [...counts].sort((a, b) => b[1] - a[1]);
+  console.log(`\n== ${scope} (${top.length} distinct)`);
+  console.log(top.map(([t, n]) => `${JSON.stringify(t)}×${n}`).join("  "));
+}

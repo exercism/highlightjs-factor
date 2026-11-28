@@ -1,0 +1,6 @@
+<span class="hljs-number">0</span> <span class="hljs-number">42</span> <span class="hljs-number">-17</span> <span class="hljs-number">+5</span> <span class="hljs-number">1,000,000</span> <span class="hljs-number">1_000</span>
+<span class="hljs-number">3.14</span> <span class="hljs-number">-0.5</span> <span class="hljs-number">.5</span> <span class="hljs-number">1.5e10</span> <span class="hljs-number">2e-3</span>
+<span class="hljs-number">1/2</span> <span class="hljs-number">-3/4</span> <span class="hljs-number">1+1/2</span>
+<span class="hljs-number">0xff</span> <span class="hljs-number">0xFF</span> <span class="hljs-number">0b1010</span> <span class="hljs-number">0o777</span> <span class="hljs-number">0x1.8p3</span>
+<span class="hljs-keyword">NAN:</span> <span class="hljs-number">123</span>
+<span class="hljs-literal">t</span> <span class="hljs-literal">f</span>

@@ -1,0 +1,35 @@
+<span class="hljs-keyword">USING:</span> <span class="hljs-title">accessors</span> <span class="hljs-title">arrays</span> <span class="hljs-title">generic</span> <span class="hljs-title">kernel</span> <span class="hljs-title">locals</span> <span class="hljs-title">math.order</span> <span class="hljs-title">sequences</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">IN:</span> <span class="hljs-title">binary-search-tree</span>
+
+<span class="hljs-keyword">TUPLE:</span> <span class="hljs-title class_">bst</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">TUPLE:</span> <span class="hljs-title class_">leaf</span> <span class="hljs-keyword">&lt;</span> <span class="hljs-title class_ inherited__">bst</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">TUPLE:</span> <span class="hljs-title class_">branch</span> <span class="hljs-keyword">&lt;</span> <span class="hljs-title class_ inherited__">bst</span> <span class="hljs-property">data</span> <span class="hljs-property">left</span> <span class="hljs-property">right</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">&lt;leaf&gt;</span> <span class="hljs-params">( <span class="hljs-operator">--</span> leaf )</span> leaf <span class="hljs-built_in">new</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">&lt;branch&gt;</span> <span class="hljs-params">( data <span class="hljs-operator">--</span> branch )</span>
+    branch <span class="hljs-built_in">new</span> <span class="hljs-built_in">swap</span> &gt;&gt;data &lt;leaf&gt; &gt;&gt;left &lt;leaf&gt; &gt;&gt;right <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">GENERIC#:</span> <span class="hljs-title function_">insert</span> <span class="hljs-number">1</span> <span class="hljs-params">( tree data <span class="hljs-operator">--</span> tree )</span>
+
+<span class="hljs-keyword">M:</span> <span class="hljs-title class_">leaf</span> <span class="hljs-title function_">insert</span> <span class="hljs-built_in">nip</span> &lt;branch&gt; <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">M::</span> <span class="hljs-title class_">branch</span> <span class="hljs-title function_">insert</span> <span class="hljs-params">( tree data <span class="hljs-operator">--</span> tree )</span>
+    data tree data&gt;&gt; before=? <span class="hljs-punctuation">[</span>
+        tree <span class="hljs-built_in">dup</span> left&gt;&gt; data insert &gt;&gt;left
+    <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span>
+        tree <span class="hljs-built_in">dup</span> right&gt;&gt; data insert &gt;&gt;right
+    <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">&lt;bst&gt;</span> <span class="hljs-params">( data-seq <span class="hljs-operator">--</span> tree )</span>
+    &lt;leaf&gt; <span class="hljs-punctuation">[</span> insert <span class="hljs-punctuation">]</span> reduce <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">GENERIC:</span> <span class="hljs-title function_">sorted-data</span> <span class="hljs-params">( tree <span class="hljs-operator">--</span> seq )</span>
+
+<span class="hljs-keyword">M:</span> <span class="hljs-title class_">leaf</span> <span class="hljs-title function_">sorted-data</span> <span class="hljs-built_in">drop</span> <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">}</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">M::</span> <span class="hljs-title class_">branch</span> <span class="hljs-title function_">sorted-data</span> <span class="hljs-params">( tree <span class="hljs-operator">--</span> seq )</span>
+    tree left&gt;&gt; sorted-data
+    tree data&gt;&gt; 1array
+    tree right&gt;&gt; sorted-data
+    append append <span class="hljs-keyword">;</span>

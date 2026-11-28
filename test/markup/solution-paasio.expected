@@ -1,0 +1,52 @@
+<span class="hljs-keyword">USING:</span> <span class="hljs-title">accessors</span> <span class="hljs-title">destructors</span> <span class="hljs-title">io</span> <span class="hljs-title">kernel</span> <span class="hljs-title">math</span> <span class="hljs-title">sequences</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">IN:</span> <span class="hljs-title">paasio</span>
+
+<span class="hljs-keyword">TUPLE:</span> <span class="hljs-title class_">metered-input</span> <span class="hljs-keyword">&lt;</span> <span class="hljs-title class_ inherited__">disposable</span>
+    <span class="hljs-property">stream</span> <span class="hljs-punctuation">{</span> <span class="hljs-property">bytes</span> <span class="hljs-type">integer</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">{</span> <span class="hljs-property">ops</span> <span class="hljs-type">integer</span> <span class="hljs-punctuation">}</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">TUPLE:</span> <span class="hljs-title class_">metered-output</span> <span class="hljs-keyword">&lt;</span> <span class="hljs-title class_ inherited__">disposable</span>
+    <span class="hljs-property">stream</span> <span class="hljs-punctuation">{</span> <span class="hljs-property">bytes</span> <span class="hljs-type">integer</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">{</span> <span class="hljs-property">ops</span> <span class="hljs-type">integer</span> <span class="hljs-punctuation">}</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">&lt;metered-input&gt;</span> <span class="hljs-params">( stream <span class="hljs-operator">--</span> m )</span>
+    metered-input new-disposable <span class="hljs-built_in">swap</span> &gt;&gt;stream <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">&lt;metered-output&gt;</span> <span class="hljs-params">( stream <span class="hljs-operator">--</span> m )</span>
+    metered-output new-disposable <span class="hljs-built_in">swap</span> &gt;&gt;stream <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">INSTANCE:</span> <span class="hljs-title class_">metered-input</span>  <span class="hljs-title class_">input-stream</span>
+<span class="hljs-keyword">INSTANCE:</span> <span class="hljs-title class_">metered-output</span> <span class="hljs-title class_">output-stream</span>
+
+<span class="hljs-keyword">&lt;PRIVATE</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">bump-ops</span> <span class="hljs-params">( m <span class="hljs-operator">--</span> m )</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">1</span> <span class="hljs-built_in">+</span> <span class="hljs-punctuation">]</span> change-ops <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">bump-bytes</span> <span class="hljs-params">( m n <span class="hljs-operator">--</span> m )</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">+</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">curry</span> change-bytes <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">PRIVATE&gt;</span>
+
+<span class="hljs-keyword">M::</span> <span class="hljs-title class_">metered-input</span> <span class="hljs-title function_">stream-read1</span> <span class="hljs-params">( m <span class="hljs-operator">--</span> elt/f )</span>
+    m stream&gt;&gt; stream-read1 <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">elt</span>
+    elt <span class="hljs-punctuation">[</span> m <span class="hljs-number">1</span> bump-bytes <span class="hljs-built_in">drop</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">when</span>
+    m bump-ops <span class="hljs-built_in">drop</span>
+    elt <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">M::</span> <span class="hljs-title class_">metered-input</span> <span class="hljs-title function_">stream-read-unsafe</span> <span class="hljs-params">( n buf m <span class="hljs-operator">--</span> count )</span>
+    n buf m stream&gt;&gt; stream-read-unsafe <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">count</span>
+    m count bump-bytes bump-ops <span class="hljs-built_in">drop</span>
+    count <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">M:</span> <span class="hljs-title class_">metered-input</span> <span class="hljs-title function_">stream-element-type</span> stream&gt;&gt; stream-element-type <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">M:</span> <span class="hljs-title class_">metered-input</span> <span class="hljs-title function_">dispose*</span> stream&gt;&gt; dispose <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">M::</span> <span class="hljs-title class_">metered-output</span> <span class="hljs-title function_">stream-write1</span> <span class="hljs-params">( elt m <span class="hljs-operator">--</span> )</span>
+    elt m stream&gt;&gt; stream-write1
+    m <span class="hljs-number">1</span> bump-bytes bump-ops <span class="hljs-built_in">drop</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">M::</span> <span class="hljs-title class_">metered-output</span> <span class="hljs-title function_">stream-write</span> <span class="hljs-params">( data m <span class="hljs-operator">--</span> )</span>
+    data m stream&gt;&gt; stream-write
+    m data length bump-bytes bump-ops <span class="hljs-built_in">drop</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">M:</span> <span class="hljs-title class_">metered-output</span> <span class="hljs-title function_">stream-flush</span> stream&gt;&gt; stream-flush <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">M:</span> <span class="hljs-title class_">metered-output</span> <span class="hljs-title function_">dispose*</span> stream&gt;&gt; dispose <span class="hljs-keyword">;</span>

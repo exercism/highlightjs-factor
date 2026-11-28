@@ -1,0 +1,16 @@
+"Hello, World!"
+"Tab\tnewline\n quote\" backslash\\ \x41 \u{snowman} \u0041A0"
+"A string
+over two lines"
+""" A "triple" quoted string """
+sbuf" A string buffer"
+[[ A raw string with "quotes" ]]
+[=[ A raw string with ]] inside ]=]
+STRING: poem
+Roses are red
+;
+HEREDOC: END
+Some text
+END
+CHAR: a CHAR: " CHAR: ! CHAR: \s CHAR: space
+R/ [a-z]+\/\d/i

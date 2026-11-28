@@ -1,0 +1,16 @@
+<span class="hljs-string">&quot;Hello, World!&quot;</span>
+<span class="hljs-string">&quot;Tab<span class="hljs-char escape_">\t</span>newline<span class="hljs-char escape_">\n</span> quote<span class="hljs-char escape_">\&quot;</span> backslash<span class="hljs-char escape_">\\</span> <span class="hljs-char escape_">\x41</span> <span class="hljs-char escape_">\u{snowman}</span> <span class="hljs-char escape_">\u0041A0</span>&quot;</span>
+<span class="hljs-string">&quot;A string
+over two lines&quot;</span>
+<span class="hljs-string">&quot;&quot;&quot; A &quot;triple&quot; quoted string &quot;&quot;&quot;</span>
+<span class="hljs-string">sbuf&quot; A string buffer&quot;</span>
+<span class="hljs-string">[[ A raw string with &quot;quotes&quot; ]]</span>
+<span class="hljs-string">[=[ A raw string with ]] inside ]=]</span>
+<span class="hljs-string"><span class="hljs-keyword">STRING:</span> <span class="hljs-title">poem</span>
+Roses are red
+<span class="hljs-keyword">;</span></span>
+<span class="hljs-string"><span class="hljs-keyword">HEREDOC: END</span>
+Some text
+<span class="hljs-keyword">END</span></span>
+<span class="hljs-keyword">CHAR:</span> <span class="hljs-string">a</span> <span class="hljs-keyword">CHAR:</span> <span class="hljs-string">&quot;</span> <span class="hljs-keyword">CHAR:</span> <span class="hljs-string">!</span> <span class="hljs-keyword">CHAR:</span> <span class="hljs-string">\s</span> <span class="hljs-keyword">CHAR:</span> <span class="hljs-string">space</span>
+<span class="hljs-regexp">R/ [a-z]+\/\d/i</span>

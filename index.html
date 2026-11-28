@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Factor playground</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  </head>
+  <body>
+    <pre><code class="language-factor">USING: kernel math sequences ;
+FROM: sequences =&gt; first second ;
+EXCLUDE: math =&gt; mod ;
+QUALIFIED: io
+QUALIFIED-WITH: io.files files
+RENAME: + math =&gt; plus
+IN: shapes
+
+&lt;PRIVATE
+: square ( x -- y ) dup * ; inline
+PRIVATE&gt;
+
+:: hypotenuse ( a b -- c ) a a * b b * + sqrt ;
+MEMO: fib ( n -- m ) dup 2 &lt; [ [ 1 - fib ] [ 2 - fib ] bi + ] unless ;
+MACRO: twice ( quot -- quot' ) dup '[ @ @ ] ;
+TYPED: area ( r: real -- a: real ) dup * pi * ;
+: apply ( x quot: ( x -- y ) -- y ) call( x -- y ) ;
+
+TUPLE: shape ;
+TUPLE: circle &lt; shape { radius real initial: 1 } name ; final
+ERROR: bad-shape shape ;
+C: &lt;circle&gt; circle
+SINGLETONS: red green blue ;
+UNION: colour red green blue ;
+MIXIN: drawable
+INSTANCE: circle drawable
+PREDICATE: positive &lt; integer 0 &gt; ;
+SYMBOL: counter
+SYMBOLS: north south east west ;
+CONSTANT: golden 1.618
+ALIAS: sq square
+GENERIC: area ( shape -- n )
+GENERIC#: scale 1 ( shape n -- shape' )
+HOOK: render renderer ( shape -- )
+M: circle area radius&gt;&gt; square pi * ;
+M:: circle scale ( c n -- c' ) c [ n * ] change-radius ;
+SLOT: radius
+DEFER: later
+MAIN: main
+
+[| a b | a b + ] call
+[let 1 :&gt; x 2 :&gt; y x y + ]
+1 2 :&gt; ( a b )
+{ 1 2 3 } V{ } H{ { "a" 1 } } HS{ } T{ circle f 2 } B{ 1 2 }
+'[ _ + ] '{ _ _ }
+\ dup POSTPONE: if M\ circle area
+[a..b] [0..b) &lt;iota&gt; &gt;&gt;radius radius&gt;&gt; i!
+
+"Hello, World!"
+"Tab\tnewline\n quote\" backslash\\ \x41 \u{snowman} \u0041A0"
+"A string
+over two lines"
+""" A "triple" quoted string """
+sbuf" A string buffer"
+[[ A raw string with "quotes" ]]
+[=[ A raw string with ]] inside ]=]
+STRING: poem
+Roses are red
+;
+HEREDOC: END
+Some text
+END
+CHAR: a CHAR: " CHAR: ! CHAR: \s CHAR: space
+R/ [a-z]+\/\d/i
+
+0 42 -17 +5 1,000,000 1_000
+3.14 -0.5 .5 1.5e10 2e-3
+1/2 -3/4 1+1/2
+0xff 0xFF 0b1010 0o777 0x1.8p3
+NAN: 123
+t f
+
+! A line comment
+#! An old-style line comment
+2 3 + ! A comment after code
+/* A comment
+   over several lines */
+![[ A raw comment ]]
+![==[ A raw comment with ]] inside ]==]
+:: count-up ( n -- )
+    0 :&gt; i!
+    n [ i 1 + i! ] times ;
+</code></pre>
+    <script type="module">
+      import hljsDefineFactor from "./src/factor.ts";
+      hljs.registerLanguage("factor", hljsDefineFactor);
+      hljs.highlightAll();
+    </script>
+  </body>
+</html>

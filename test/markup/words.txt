@@ -1,0 +1,7 @@
+[| a b | a b + ] call
+[let 1 :> x 2 :> y x y + ]
+1 2 :> ( a b )
+{ 1 2 3 } V{ } H{ { "a" 1 } } HS{ } T{ circle f 2 } B{ 1 2 }
+'[ _ + ] '{ _ _ }
+\ dup POSTPONE: if M\ circle area
+[a..b] [0..b) <iota> >>radius radius>> i!

@@ -1,0 +1,10 @@
+! A line comment
+#! An old-style line comment
+2 3 + ! A comment after code
+/* A comment
+   over several lines */
+![[ A raw comment ]]
+![==[ A raw comment with ]] inside ]==]
+:: count-up ( n -- )
+    0 :> i!
+    n [ i 1 + i! ] times ;

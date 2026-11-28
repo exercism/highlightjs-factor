@@ -1,0 +1,14 @@
+<span class="hljs-keyword">USING:</span> <span class="hljs-title">kernel</span> <span class="hljs-title">regexp</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">IN:</span> <span class="hljs-title">ledger-lookout</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">valid-amount?</span> <span class="hljs-params">( line <span class="hljs-operator">--</span> ? )</span>
+    <span class="hljs-regexp">R/ \$\d+(\.\d{2})?/</span> matches? <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">dollar-amounts</span> <span class="hljs-params">( line <span class="hljs-operator">--</span> amounts )</span>
+    <span class="hljs-regexp">R/ (?&lt;=\$)\d+/</span> all-matching-subseqs <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">percentages</span> <span class="hljs-params">( line <span class="hljs-operator">--</span> nums )</span>
+    <span class="hljs-regexp">R/ \d+(?=%)/</span> all-matching-subseqs <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">flagged?</span> <span class="hljs-params">( line <span class="hljs-operator">--</span> ? )</span>
+    <span class="hljs-regexp">R/ refund|chargeback/i</span> re-contains? <span class="hljs-keyword">;</span>

@@ -1,0 +1,32 @@
+<span class="hljs-keyword">USING:</span> <span class="hljs-title">combinators</span> <span class="hljs-title">kernel</span> <span class="hljs-title">math</span> <span class="hljs-title">unicode</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">IN:</span> <span class="hljs-title">character-study</span>
+
+<span class="hljs-keyword">SYMBOLS:</span> <span class="hljs-variable constant_">less</span> <span class="hljs-variable constant_">equal</span> <span class="hljs-variable constant_">greater</span>
+    <span class="hljs-variable constant_">big</span> <span class="hljs-variable constant_">small</span> <span class="hljs-variable constant_">no-size</span>
+    <span class="hljs-variable constant_">alpha</span> <span class="hljs-variable constant_">numeric</span> <span class="hljs-variable constant_">space</span> <span class="hljs-variable constant_">newline</span> <span class="hljs-variable constant_">unknown</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">compare-chars</span> <span class="hljs-params">( c1 c2 <span class="hljs-operator">--</span> symbol )</span>
+    <span class="hljs-punctuation">{</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">2dup</span> <span class="hljs-built_in">&lt;</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">2drop</span> less <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">2dup</span> <span class="hljs-built_in">&gt;</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">2drop</span> greater <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">[</span> <span class="hljs-built_in">2drop</span> equal <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span> <span class="hljs-built_in">cond</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">size-of-char</span> <span class="hljs-params">( c <span class="hljs-operator">--</span> symbol )</span>
+    <span class="hljs-punctuation">{</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">dup</span> LETTER? <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">drop</span> big <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">dup</span> letter? <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">drop</span> small <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">[</span> <span class="hljs-built_in">drop</span> no-size <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span> <span class="hljs-built_in">cond</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">change-size-of-char</span> <span class="hljs-params">( c desired <span class="hljs-operator">--</span> c&#x27; )</span>
+    big <span class="hljs-built_in">=</span> <span class="hljs-punctuation">[</span> ch&gt;upper <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> ch&gt;lower <span class="hljs-punctuation">]</span> <span class="hljs-built_in">if</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">type-of-char</span> <span class="hljs-params">( c <span class="hljs-operator">--</span> symbol )</span>
+    <span class="hljs-punctuation">{</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">dup</span> Letter? <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">drop</span> alpha <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">dup</span> digit? <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">drop</span> numeric <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">dup</span> <span class="hljs-keyword">CHAR:</span> <span class="hljs-string">space</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">drop</span> space <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">{</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">dup</span> <span class="hljs-keyword">CHAR:</span> <span class="hljs-string">\n</span> <span class="hljs-built_in">=</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-built_in">drop</span> newline <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">[</span> <span class="hljs-built_in">drop</span> unknown <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span> <span class="hljs-built_in">cond</span> <span class="hljs-keyword">;</span>

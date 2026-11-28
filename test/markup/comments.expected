@@ -1,0 +1,10 @@
+<span class="hljs-comment">! A line comment</span>
+<span class="hljs-comment">#! An old-style line comment</span>
+<span class="hljs-number">2</span> <span class="hljs-number">3</span> <span class="hljs-built_in">+</span> <span class="hljs-comment">! A comment after code</span>
+<span class="hljs-comment">/* A comment
+   over several lines */</span>
+<span class="hljs-comment">![[ A raw comment ]]</span>
+<span class="hljs-comment">![==[ A raw comment with ]] inside ]==]</span>
+<span class="hljs-keyword">::</span> <span class="hljs-title function_">count-up</span> <span class="hljs-params">( n <span class="hljs-operator">--</span> )</span>
+    <span class="hljs-number">0</span> <span class="hljs-keyword">:&gt;</span> <span class="hljs-variable">i!</span>
+    n <span class="hljs-punctuation">[</span> i <span class="hljs-number">1</span> <span class="hljs-built_in">+</span> i! <span class="hljs-punctuation">]</span> times <span class="hljs-keyword">;</span>

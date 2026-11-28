@@ -1,0 +1,9 @@
+USING: kernel math sequences ;
+IN: leap
+
+: divisible-by? ( year n -- ? ) mod zero? ;
+
+:: leap-year? ( year -- ? )
+    year 4 divisible-by?
+    year 100 divisible-by? not
+    year 400 divisible-by? or and ;

@@ -1,0 +1,39 @@
+<span class="hljs-keyword">USING:</span> <span class="hljs-title">kernel</span> <span class="hljs-title">math</span> <span class="hljs-title">sequences</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">FROM:</span> <span class="hljs-title">sequences</span> <span class="hljs-keyword">=&gt;</span> first second <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">EXCLUDE:</span> <span class="hljs-title">math</span> <span class="hljs-keyword">=&gt;</span> mod <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">QUALIFIED:</span> <span class="hljs-title">io</span>
+<span class="hljs-keyword">QUALIFIED-WITH:</span> <span class="hljs-title">io.files</span> <span class="hljs-title">files</span>
+<span class="hljs-keyword">RENAME:</span> <span class="hljs-title function_">+</span> <span class="hljs-title">math</span> <span class="hljs-keyword">=&gt;</span> <span class="hljs-title function_">plus</span>
+<span class="hljs-keyword">IN:</span> <span class="hljs-title">shapes</span>
+
+<span class="hljs-keyword">&lt;PRIVATE</span>
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">square</span> <span class="hljs-params">( x <span class="hljs-operator">--</span> y )</span> <span class="hljs-built_in">dup</span> <span class="hljs-built_in">*</span> <span class="hljs-keyword">;</span> <span class="hljs-keyword">inline</span>
+<span class="hljs-keyword">PRIVATE&gt;</span>
+
+<span class="hljs-keyword">::</span> <span class="hljs-title function_">hypotenuse</span> <span class="hljs-params">( a b <span class="hljs-operator">--</span> c )</span> a a <span class="hljs-built_in">*</span> b b <span class="hljs-built_in">*</span> <span class="hljs-built_in">+</span> sqrt <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">MEMO:</span> <span class="hljs-title function_">fib</span> <span class="hljs-params">( n <span class="hljs-operator">--</span> m )</span> <span class="hljs-built_in">dup</span> <span class="hljs-number">2</span> <span class="hljs-built_in">&lt;</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">1</span> <span class="hljs-built_in">-</span> fib <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">[</span> <span class="hljs-number">2</span> <span class="hljs-built_in">-</span> fib <span class="hljs-punctuation">]</span> <span class="hljs-built_in">bi</span> <span class="hljs-built_in">+</span> <span class="hljs-punctuation">]</span> <span class="hljs-built_in">unless</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">MACRO:</span> <span class="hljs-title function_">twice</span> <span class="hljs-params">( quot <span class="hljs-operator">--</span> quot&#x27; )</span> <span class="hljs-built_in">dup</span> <span class="hljs-punctuation">&#x27;[</span> <span class="hljs-variable language_">@</span> <span class="hljs-variable language_">@</span> <span class="hljs-punctuation">]</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">TYPED:</span> <span class="hljs-title function_">area</span> <span class="hljs-params">( r: <span class="hljs-type">real</span> <span class="hljs-operator">--</span> a: <span class="hljs-type">real</span> )</span> <span class="hljs-built_in">dup</span> <span class="hljs-built_in">*</span> pi <span class="hljs-built_in">*</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">:</span> <span class="hljs-title function_">apply</span> <span class="hljs-params">( x quot: <span class="hljs-params">( x <span class="hljs-operator">--</span> y )</span> <span class="hljs-operator">--</span> y )</span> <span class="hljs-params"><span class="hljs-built_in">call(</span> x <span class="hljs-operator">--</span> y )</span> <span class="hljs-keyword">;</span>
+
+<span class="hljs-keyword">TUPLE:</span> <span class="hljs-title class_">shape</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">TUPLE:</span> <span class="hljs-title class_">circle</span> <span class="hljs-keyword">&lt;</span> <span class="hljs-title class_ inherited__">shape</span> <span class="hljs-punctuation">{</span> <span class="hljs-property">radius</span> <span class="hljs-type">real</span> <span class="hljs-keyword">initial:</span> <span class="hljs-number">1</span> <span class="hljs-punctuation">}</span> <span class="hljs-property">name</span> <span class="hljs-keyword">;</span> <span class="hljs-keyword">final</span>
+<span class="hljs-keyword">ERROR:</span> <span class="hljs-title class_">bad-shape</span> <span class="hljs-property">shape</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">C:</span> <span class="hljs-title function_">&lt;circle&gt;</span> <span class="hljs-title class_">circle</span>
+<span class="hljs-keyword">SINGLETONS:</span> <span class="hljs-title class_">red</span> <span class="hljs-title class_">green</span> <span class="hljs-title class_">blue</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">UNION:</span> <span class="hljs-title class_">colour</span> <span class="hljs-title class_">red</span> <span class="hljs-title class_">green</span> <span class="hljs-title class_">blue</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">MIXIN:</span> <span class="hljs-title class_">drawable</span>
+<span class="hljs-keyword">INSTANCE:</span> <span class="hljs-title class_">circle</span> <span class="hljs-title class_">drawable</span>
+<span class="hljs-keyword">PREDICATE:</span> <span class="hljs-title class_">positive</span> <span class="hljs-keyword">&lt;</span> <span class="hljs-title class_ inherited__">integer</span> <span class="hljs-number">0</span> <span class="hljs-built_in">&gt;</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">SYMBOL:</span> <span class="hljs-variable constant_">counter</span>
+<span class="hljs-keyword">SYMBOLS:</span> <span class="hljs-variable constant_">north</span> <span class="hljs-variable constant_">south</span> <span class="hljs-variable constant_">east</span> <span class="hljs-variable constant_">west</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">CONSTANT:</span> <span class="hljs-variable constant_">golden</span> <span class="hljs-number">1.618</span>
+<span class="hljs-keyword">ALIAS:</span> <span class="hljs-title function_">sq</span> <span class="hljs-title function_">square</span>
+<span class="hljs-keyword">GENERIC:</span> <span class="hljs-title function_">area</span> <span class="hljs-params">( shape <span class="hljs-operator">--</span> n )</span>
+<span class="hljs-keyword">GENERIC#:</span> <span class="hljs-title function_">scale</span> <span class="hljs-number">1</span> <span class="hljs-params">( shape n <span class="hljs-operator">--</span> shape&#x27; )</span>
+<span class="hljs-keyword">HOOK:</span> <span class="hljs-title function_">render</span> <span class="hljs-variable">renderer</span> <span class="hljs-params">( shape <span class="hljs-operator">--</span> )</span>
+<span class="hljs-keyword">M:</span> <span class="hljs-title class_">circle</span> <span class="hljs-title function_">area</span> radius&gt;&gt; square pi <span class="hljs-built_in">*</span> <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">M::</span> <span class="hljs-title class_">circle</span> <span class="hljs-title function_">scale</span> <span class="hljs-params">( c n <span class="hljs-operator">--</span> c&#x27; )</span> c <span class="hljs-punctuation">[</span> n <span class="hljs-built_in">*</span> <span class="hljs-punctuation">]</span> change-radius <span class="hljs-keyword">;</span>
+<span class="hljs-keyword">SLOT:</span> <span class="hljs-title function_">radius</span>
+<span class="hljs-keyword">DEFER:</span> <span class="hljs-title function_">later</span>
+<span class="hljs-keyword">MAIN:</span> <span class="hljs-title function_">main</span>

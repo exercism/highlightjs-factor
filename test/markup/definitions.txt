@@ -1,0 +1,39 @@
+USING: kernel math sequences ;
+FROM: sequences => first second ;
+EXCLUDE: math => mod ;
+QUALIFIED: io
+QUALIFIED-WITH: io.files files
+RENAME: + math => plus
+IN: shapes
+
+<PRIVATE
+: square ( x -- y ) dup * ; inline
+PRIVATE>
+
+:: hypotenuse ( a b -- c ) a a * b b * + sqrt ;
+MEMO: fib ( n -- m ) dup 2 < [ [ 1 - fib ] [ 2 - fib ] bi + ] unless ;
+MACRO: twice ( quot -- quot' ) dup '[ @ @ ] ;
+TYPED: area ( r: real -- a: real ) dup * pi * ;
+: apply ( x quot: ( x -- y ) -- y ) call( x -- y ) ;
+
+TUPLE: shape ;
+TUPLE: circle < shape { radius real initial: 1 } name ; final
+ERROR: bad-shape shape ;
+C: <circle> circle
+SINGLETONS: red green blue ;
+UNION: colour red green blue ;
+MIXIN: drawable
+INSTANCE: circle drawable
+PREDICATE: positive < integer 0 > ;
+SYMBOL: counter
+SYMBOLS: north south east west ;
+CONSTANT: golden 1.618
+ALIAS: sq square
+GENERIC: area ( shape -- n )
+GENERIC#: scale 1 ( shape n -- shape' )
+HOOK: render renderer ( shape -- )
+M: circle area radius>> square pi * ;
+M:: circle scale ( c n -- c' ) c [ n * ] change-radius ;
+SLOT: radius
+DEFER: later
+MAIN: main
