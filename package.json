@@ -1,6 +1,6 @@
 {
   "name": "@exercism/highlightjs-factor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Factor language support for Highlight.js",
   "author": "Exercism",
   "license": "MIT",
@@ -8,7 +8,12 @@
     "type": "git",
     "url": "git+https://github.com/exercism/highlightjs-factor.git"
   },
-  "keywords": ["factor", "highlight.js", "highlightjs", "syntax"],
+  "keywords": [
+    "factor",
+    "highlight.js",
+    "highlightjs",
+    "syntax"
+  ],
   "scripts": {
     "prepare": "bun build --minify src/factor.ts --outdir src",
     "test": "bun test",
